@@ -1,0 +1,62 @@
+import java.util.ArrayList;
+
+public class Payroll {
+
+    private ArrayList<Employee> employees;
+
+    public Payroll() {
+        employees = new ArrayList<>();
+    }
+
+    public void addEmployee(Employee employee) {
+        employees.add(employee);
+    }
+//so above is to bascially add employees but then right underneath its to give the employee a random id/name as well
+    public void viewEmployees() {
+
+        System.out.println("\nEmployee List");
+
+        for(Employee e : employees) {
+
+            System.out.println(
+                    "ID: " + e.getId()
+                    + " | Name: " + e.getName()
+            );
+        }
+    }
+
+    public void removeEmployee(int id) {
+
+        for(int i = 0; i < employees.size(); i++) {
+
+            if(employees.get(i).getId() == id) {
+
+                employees.remove(i);
+
+                System.out.println(
+                        "Employee Removed."
+                );
+//removes the employee but you got to put the exact id you give or itll fail
+                return;
+            }
+        }
+
+        System.out.println(
+                "Employee Not Found/DNE."
+        );
+    }
+// so if you put a remove but an id that doesn't exisit itll print whats above.
+    public void generateReport() {
+
+        System.out.println("\nPayroll Report");
+        
+        System.out.println( "Employee\tGross Pay\tNet Pay");
+
+        for(Employee e : employees) {
+double gross = e.calculatePay();
+double net = gross * .89;
+
+            System.out.printf("%s\t\t$%.2f\t\t$%.2f%n", e.getName(),gross,net );
+        }
+    }
+}

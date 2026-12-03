@@ -14,6 +14,11 @@ public class Payroll {
 //so above is to bascially add employees but then right underneath its to give the employee a random id/name as well
     public void viewEmployees() {
 
+        if(employees.isEmpty()){
+            System.out.println("No employees found.");
+            return;
+        }
+
         System.out.println("\nEmployee List");
 
         for(Employee e : employees) {

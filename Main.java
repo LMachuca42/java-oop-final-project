@@ -9,6 +9,7 @@
 
 import java.util.Scanner;
 
+
 public class Main {
 
     public static void main(String[] args) {
@@ -17,84 +18,87 @@ public class Main {
 
         Payroll payroll =  new Payroll();
 
- int choice;
+    int choice;
 
-        do {    // add notes for the do while loop etc etc//
-System.out.println("\n===== PAYROLL SYSTEM =====");
+            do {    // add notes for the do while loop etc etc//
+    System.out.println("\n===== PAYROLL SYSTEM =====");
 
-System.out.println( "1. Employee List");      //this whole area just mainly for the basics if you want to add another position or get into more detail just add on//
+    System.out.println( "1. Employee List");      //this whole area just mainly for the basics if you want to add another position or get into more detail just add on//
 
-System.out.println("2. Add Employee");
+    System.out.println("2. Add Employee");
 
-System.out.println("3. Remove Employee");
+    System.out.println("3. Remove Employee");
 
-System.out.println("4. Generate Report");
+    System.out.println("4. Generate Report");
 
-System.out.println("5. Close");
+    System.out.println("5. Close");
 
-System.out.print("Choose an option boss: ");
+    System.out.print("Choose an option boss: ");
 
-            choice = input.nextInt();
+                choice = input.nextInt();
 
-            switch(choice) {
+                switch(choice) {
 
-                case 1:
-//case one is mainly viewing list
-                    payroll.viewEmployees();
-                    break;
+                    case 1:
+    //case one is mainly viewing list
+                        payroll.viewEmployees();
+                        break;
 
-                case 2:
-//then 2 is for adding an employee which would go off on position then the salary etc
-System.out.println( "\nA. Manager");
+                    case 2:
+    //then 2 is for adding an employee which would go off on position then the salary etc
+    System.out.println( "\nA. Manager");
 
-System.out.println( "B. Full-Time");
-  
-System.out.println("C. Part-Time");
+    System.out.println( "B. Full-Time");
+    
+    System.out.println("C. Part-Time");
 
-System.out.print( "Choice: ");
-//so far this the choices you have up to three from manager,fulltime,then part-time, if wanna add more go ahead.
-                    char type =   input.next()
-                                    .toUpperCase()
-                                    .charAt(0);
+    System.out.print( "Choice: ");
+    //so far this the choices you have up to three from manager,fulltime,then part-time, if wanna add more go ahead.
+                        char type =   input.next()
+                                        .toUpperCase()
+                                        .charAt(0);
 
- System.out.print("ID: ");
-//pause
- int id =  input.nextInt();
-           input.nextLine();
+    System.out.print("ID: ");
+    //pause
+    int id =  input.nextInt();
+            input.nextLine();
 
- System.out.print( "Name: ");
+    System.out.print( "Name: ");
 
-   String name =input.nextLine();
-                if(type == 'A') {
-   System.out.print( "Salary: ");
-               double salary =input.nextDouble();
-               
-   System.out.print( "Bonus: ");
-double bonus =   input.nextDouble();
-  payroll.addEmployee(
-      new Manager( id, name, salary, bonus));
- }
- 
- 
- 
-else if(type == 'B') {
+    String name =input.nextLine();
 
+    Employee.FilingStatus status = PayrollConsole.readFilingStatus(input);
 
-
-  System.out.print("Salary: ");
- double salary =  input.nextDouble();
-   payroll.addEmployee(  new FullTimeEmployee(id,name, salary));
- }
- 
- 
- 
- else if(type == 'C') {
-  System.out.print( "Hourly Rate: ");
-  double rate =  input.nextDouble();
-   System.out.print( "Hours Worked: ");
-  int hours = input.nextInt();
- payroll.addEmployee(new PartTimeEmployee(id,name,rate, hours));
+                    if(type == 'A') {
+    System.out.print( "Salary: ");
+                double salary =input.nextDouble();
+                
+    System.out.print( "Bonus: ");
+    double bonus =   input.nextDouble();
+    payroll.addEmployee(
+        new Manager( id, name, status, salary, bonus));
     }
+    
+    
+    
+    else if(type == 'B') {
+
+
+
+    System.out.print("Salary: ");
+    double salary =  input.nextDouble();
+    payroll.addEmployee(  new FullTimeEmployee(id,name, status, salary));
+    }
+    
+    
+    
+    else if(type == 'C') {
+    System.out.print( "Hourly Rate: ");
+    double rate =  input.nextDouble();
+    System.out.print( "Hours Worked: ");
+    int hours = input.nextInt();
+    payroll.addEmployee(new PartTimeEmployee(id,name, status, rate, hours));
+        }
     
     
     

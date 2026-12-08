@@ -55,13 +55,14 @@ public class Payroll {
 
         System.out.println("\nPayroll Report");
         
-        System.out.println( "Employee\tGross Pay\tNet Pay");
+        System.out.println( "Employee\tGross Pay\t\tTax\t\t\tNet Pay");
 
         for(Employee e : employees) {
-double gross = e.calculatePay();
-double net = gross * .89;
+    double gross = e.calculateGrossPay();
+    double tax = e.calculateTax(e, gross);
+    double net = e.calculateNetPay(gross, tax);
 
-            System.out.printf("%s\t\t$%.2f\t\t$%.2f%n", e.getName(),gross,net );
+            System.out.printf("%s\t\t$%.2f\t\t$%.2f\t\t$%.2f%n", e.getName(),gross,tax,net);
         }
     }
 }

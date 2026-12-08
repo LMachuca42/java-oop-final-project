@@ -11,7 +11,7 @@ public class PayrollConsole {
         System.out.print("Choose filing status: ");
         
         if (!input.hasNextInt()){
-            System.out.print("Please choose a number 1-5.");
+            System.out.println("Please choose a number 1-5.");
             input.nextLine();
             continue;
         }
@@ -23,7 +23,7 @@ public class PayrollConsole {
             case 3: return Employee.FilingStatus.MARRIED_FILING_SEPARATELY; 
             case 4: return Employee.FilingStatus.HEAD_OF_HOUSEHOLD_FILER; 
             case 5: return Employee.FilingStatus.QUALIFYING_SURVIVING_SPOUSE_FILER; 
-            default: System.out.print("Choose a status from 1 to 5.");
+            default: System.out.println("Choose a status from 1 to 5.");
             }
         }
     }

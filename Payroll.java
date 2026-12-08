@@ -37,6 +37,7 @@ public class Payroll {
             if(employees.get(i).getId() == id) {
 
                 employees.remove(i);
+                Employee.totalEmployees--;
 
                 System.out.println(
                         "Employee Removed."
@@ -52,6 +53,11 @@ public class Payroll {
     }
 // so if you put a remove but an id that doesn't exisit itll print whats above.
     public void generateReport() {
+        
+        if (employees.isEmpty()) {
+            System.out.println("No employees found.");
+            return;
+        }
 
         System.out.println("\nPayroll Report");
         

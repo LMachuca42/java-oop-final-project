@@ -62,6 +62,13 @@ public class Main {
     //pause
     int id =  input.nextInt();
             input.nextLine();
+        
+    // adds message to the console regarding an employee with the same id existing
+    if (payroll.employeeExists(id)) {
+        System.out.println("An employee with this ID already exists.");
+        System.out.println("Employee was not added.");
+        break;
+    }
 
     System.out.print( "Name: ");
 

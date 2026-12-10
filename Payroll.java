@@ -81,14 +81,14 @@ public class Payroll {
         // added the Id to the report in order to differentiate two people with the same name
         System.out.println("\nPayroll Report");
         
-        System.out.printf( "%-30s %-30s %-30s %-30s %-30s%n", "ID", "Employee", "Gross Pay", "Tax", "Net Pay");
+        System.out.printf( "%-25s %-25s %-25s %-25s %-25s%n", "ID", "Employee", "Gross Pay", "Tax", "Net Pay");
 
         for(Employee e : employees) {
     double gross = e.calculateGrossPay();
     double tax = e.calculateTax(e, gross);
     double net = e.calculateNetPay(gross, tax);
 
-            System.out.printf("%-30s %-30s $%-29.2f $%-29.2f $%-29.2f%n", e.getId(), e.getName(),gross,tax,net);
+            System.out.printf("%-25s %-25s $%-24.2f $%-24.2f $%-24.2f%n", e.getId(), e.getName(),gross,tax,net);
         }
     }
 }

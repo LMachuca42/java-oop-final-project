@@ -7,9 +7,28 @@ public class Payroll {
     public Payroll() {
         employees = new ArrayList<>();
     }
+    // added to check if another employee exists with the same id
+    public boolean employeeExists(int id) {
+        for (Employee e : employees) {
+            if (e.getId() == id) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void addEmployee(Employee employee) {
+        //employees.add(employee);
+        // added this so that we don't have two employees with the same name and id
+        for (Employee e : employees) {
+            if (e.getId() == employee.getId()) {
+                System.out.println("An employee with this ID already exists.");
+                System.out.println("Employee was not added.");
+                return;
+            }
+        }
         employees.add(employee);
+        System.out.println("Employee added successfully.");
     }
 //so above is to bascially add employees but then right underneath its to give the employee a random id/name as well
     public void viewEmployees() {
@@ -59,16 +78,17 @@ public class Payroll {
             return;
         }
 
+        // added the Id to the report in order to differentiate two people with the same name
         System.out.println("\nPayroll Report");
         
-        System.out.printf( "%-30s %-30s %-30s %-30s%n", "Employee", "Gross Pay", "Tax", "Net Pay");
+        System.out.printf( "%-30s %-30s %-30s %-30s %-30s%n", "ID", "Employee", "Gross Pay", "Tax", "Net Pay");
 
         for(Employee e : employees) {
     double gross = e.calculateGrossPay();
     double tax = e.calculateTax(e, gross);
     double net = e.calculateNetPay(gross, tax);
 
-            System.out.printf("%-30s $%-29.2f $%-29.2f $%-29.2f%n", e.getName(),gross,tax,net);
+            System.out.printf("%-30s %-30s $%-29.2f $%-29.2f $%-29.2f%n", e.getId(), e.getName(),gross,tax,net);
         }
     }
 }
